@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Remove {{ cafe["name"] }}{% endblock %}
+{% block content %}
+  <section class="confirm-page">
+    <div class="confirm-card">
+      <span class="confirm-icon" aria-hidden="true">!</span>
+      <p class="eyebrow">PLEASE CONFIRM</p>
+      <h1>Remove this cafe?</h1>
+      <p><strong>{{ cafe["name"] }}</strong> in {{ cafe["location"] }} will be removed from the directory. This cannot be undone.</p>
+      <form method="post" action="{{ url_for('delete_cafe', cafe_id=cafe['id']) }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+        <div class="form-actions">
+          <a class="button button-light" href="{{ url_for('index') }}">Keep cafe</a>
+          <button class="button button-danger" type="submit">Yes, remove it</button>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}

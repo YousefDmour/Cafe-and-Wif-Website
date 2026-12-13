@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Add a cafe{% endblock %}
+{% block content %}
+  <section class="form-page">
+    <a class="back-link" href="{{ url_for('index') }}">← Back to the directory</a>
+    <div class="form-intro">
+      <p class="eyebrow">PASS IT ON</p>
+      <h1>Add a good-work spot.</h1>
+      <p>Share the details that help someone choose their next place to settle in.</p>
+    </div>
+
+    <form class="cafe-form" method="post" action="{{ url_for('add_cafe') }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      {% if errors %}
+        <div class="form-errors" role="alert">
+          <p>Please check the highlighted fields.</p>
+        </div>
+      {% endif %}
+
+      <div class="form-row">
+        <label for="name">Cafe name <span class="required">*</span>
+          <input id="name" name="name" maxlength="250" required value="{{ form.get('name', '') }}" autocomplete="organization">
+          {% if errors.get('name') %}<span class="field-error">{{ errors['name'] }}</span>{% endif %}
+        </label>
+        <label for="location">Neighbourhood <span class="required">*</span>
+          <input id="location" name="location" maxlength="250" required value="{{ form.get('location', '') }}" placeholder="e.g. Peckham">
+          {% if errors.get('location') %}<span class="field-error">{{ errors['location'] }}</span>{% endif %}
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label for="map_url">Map link <span class="required">*</span>
+          <input id="map_url" name="map_url" type="url" maxlength="500" required value="{{ form.get('map_url', '') }}" placeholder="https://maps.google.com/...">
+          {% if errors.get('map_url') %}<span class="field-error">{{ errors['map_url'] }}</span>{% endif %}
+        </label>
+        <label for="img_url">Photo URL <span class="optional">(optional)</span>
+          <input id="img_url" name="img_url" type="url" maxlength="500" value="{{ form.get('img_url', '') }}" placeholder="https://...">
+          {% if errors.get('img_url') %}<span class="field-error">{{ errors['img_url'] }}</span>{% endif %}
+        </label>
+      </div>
+
+      <fieldset class="amenity-fieldset">
+        <legend>What can people count on?</legend>
+        <div class="checkbox-grid">
+          {% for field, label in [
+            ('has_wifi', 'Wi-Fi'),
+            ('has_sockets', 'Power sockets'),
+            ('has_toilet', 'Toilet'),
+            ('can_take_calls', 'Calls welcome')
+          ] %}
+            <label class="checkbox-label">
+              <input type="checkbox" name="{{ field }}" {% if form.get(field) == 'on' %}checked{% endif %}>
+              <span>{{ label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <div class="form-row">
+        <label for="seats">Seating <span class="optional">(optional)</span>
+          <input id="seats" name="seats" maxlength="250" value="{{ form.get('seats', '') }}" placeholder="e.g. 20-30">
+        </label>
+        <label for="coffee_price">Typical coffee price <span class="optional">(optional)</span>
+          <input id="coffee_price" name="coffee_price" maxlength="250" value="{{ form.get('coffee_price', '') }}" placeholder="e.g. £2.60">
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <a class="button button-light" href="{{ url_for('index') }}">Cancel</a>
+        <button class="button button-dark" type="submit">Add to the directory <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

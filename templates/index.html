@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Explore{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR LONDON WORKDAY, SORTED</p>
+      <h1>Find your next<br><em>good-work</em> spot.</h1>
+      <p class="hero-description">Independent cafes and local favourites with the little things that make a workday better.</p>
+      <a class="button button-dark hero-button" href="{{ url_for('add_cafe') }}">Know a good spot? <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun-disc"></div>
+      <div class="hero-cup">
+        <span class="cup-steam steam-one"></span>
+        <span class="cup-steam steam-two"></span>
+        <span class="cup-steam steam-three"></span>
+        <span class="cup-latte"></span>
+        <span class="cup-handle"></span>
+      </div>
+      <span class="hero-note">take a<br>seat</span>
+      <span class="hero-sparkle sparkle-one">✳</span>
+      <span class="hero-sparkle sparkle-two">✦</span>
+    </div>
+  </section>
+
+  <section class="directory" aria-labelledby="directory-title">
+    <div class="directory-heading">
+      <div>
+        <p class="eyebrow">THE NEIGHBOURHOOD LIST</p>
+        <h2 id="directory-title">Cafes to settle into <span class="count-pill">{{ cafes|length }}</span></h2>
+      </div>
+      <a class="text-link" href="{{ url_for('add_cafe') }}">Add a place <span aria-hidden="true">↗</span></a>
+    </div>
+
+    {% if cafes %}
+      <div class="cafe-grid">
+        {% for cafe in cafes %}
+          <article class="cafe-card">
+            <div class="cafe-photo">
+              {% if cafe["img_url"] %}
+                <img src="{{ cafe['img_url'] }}" alt="{{ cafe['name'] }}" loading="lazy">
+              {% else %}
+                <div class="photo-placeholder" aria-hidden="true"><span>☕</span></div>
+              {% endif %}
+              <span class="location-chip"><span aria-hidden="true">⌖</span> {{ cafe["location"] }}</span>
+            </div>
+            <div class="cafe-details">
+              <div class="cafe-title-row">
+                <h3>{{ cafe["name"] }}</h3>
+                <a class="map-link" href="{{ cafe['map_url'] }}" target="_blank" rel="noopener noreferrer" aria-label="Open map for {{ cafe['name'] }}">↗</a>
+              </div>
+              <ul class="amenity-list" aria-label="Cafe amenities">
+                {% if cafe["has_wifi"] %}<li>Wi-Fi</li>{% endif %}
+                {% if cafe["has_sockets"] %}<li>Power</li>{% endif %}
+                {% if cafe["has_toilet"] %}<li>Toilet</li>{% endif %}
+                {% if cafe["can_take_calls"] %}<li>Calls</li>{% endif %}
+                {% if not cafe["has_wifi"] and not cafe["has_sockets"] and not cafe["has_toilet"] and not cafe["can_take_calls"] %}
+                  <li class="amenity-muted">No amenities listed</li>
+                {% endif %}
+              </ul>
+              <div class="cafe-meta">
+                <span>{{ cafe["seats"] or "Seating not listed" }}{% if cafe["seats"] %} seats{% endif %}</span>
+                {% if cafe["coffee_price"] %}<span>Coffee {{ cafe["coffee_price"] }}</span>{% endif %}
+              </div>
+              <a class="delete-link" href="{{ url_for('confirm_delete', cafe_id=cafe['id']) }}">Remove cafe</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">☕</span>
+        <h3>Your list is ready for its first cafe.</h3>
+        <p>Add a local favourite and help someone find their next work spot.</p>
+        <a class="button button-dark" href="{{ url_for('add_cafe') }}">Add a cafe</a>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}
